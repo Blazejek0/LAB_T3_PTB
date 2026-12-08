@@ -1,0 +1,27 @@
+% ============================================================
+% PLIK GŁÓWNY – składa całe sprawozdanie.
+% Kompilacja:  pdflatex main.tex  (dwa razy, żeby był spis treści)
+% ============================================================
+\input{preambula}
+
+\begin{document}
+
+\input{wspolne/strona_tytulowa}
+
+% ---------- Osoba 2: wstęp + 1.4, 1.5, 2.1, 2.2 ----------
+\input{osoba2_filtr_lustrzany_IQ/wstep}
+
+% ---------- Osoba 1: 1.1 – 1.3 ----------
+\input{osoba1_mieszacz_analizator/sekcja}
+
+% ---------- Osoba 2: 1.4 – 2.2 ----------
+\input{osoba2_filtr_lustrzany_IQ/sekcja}
+
+% ---------- Osoba 3: 3.1 – 3.3 ----------
+\input{osoba3_VNA/sekcja}
+
+% ---------- Osoba 3: wnioski końcowe + załącznik ----------
+\input{wspolne/wnioski}
+\input{wspolne/zalacznik}
+
+\end{document}

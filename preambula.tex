@@ -1,0 +1,37 @@
+% ============================================================
+% Wspólna preambuła – NIE ruszać bez uzgodnienia z resztą :)
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{polish}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+
+% przecinek jako separator dziesiętny w trybie matematycznym (np. $7{,}07$)
+\usepackage{icomma}
+
+% wszystkie obrazki szukane są w tych folderach, więc w \includegraphics
+% wystarczy podać samą nazwę pliku
+\graphicspath{{osoba1_mieszacz_analizator/img/}{osoba2_filtr_lustrzany_IQ/img/}{osoba3_VNA/img/}{wspolne/img/}}
+
+% czerwona notatka – rzeczy do uzupełnienia / sprawdzenia.
+% Przed oddaniem w całym tekście nie może zostać żadne \UZUP!
+\newcommand{\UZUP}[1]{\textcolor{red}{\textbf{[DO UZUPEŁNIENIA: #1]}}}
+
+% jednostki pisane zawsze tak samo
+\newcommand{\MHz}{\ensuremath{\,\mathrm{MHz}}}
+\newcommand{\GHz}{\ensuremath{\,\mathrm{GHz}}}
+\newcommand{\dBm}{\ensuremath{\,\mathrm{dBm}}}
+\newcommand{\dB}{\ensuremath{\,\mathrm{dB}}}

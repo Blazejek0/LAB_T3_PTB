@@ -1,0 +1,180 @@
+% ============================================================
+% OSOBA 1 – Punkty 1.1, 1.2, 1.3
+% Stanowisko z analizatorem widma i generatorami (mieszacz ZFM-2000)
+%
+% Tekst poniżej to SZKIC – można go przerabiać, skracać, pisać po swojemu.
+% Liczby w tabelach są odczytane ze zrzutów (numer zrzutu w ostatniej kolumnie).
+% Czerwone \UZUP{...} = coś do uzupełnienia / sprawdzenia.
+% ============================================================
+
+\section{Badanie mieszacza z użyciem analizatora widma}
+
+\subsection{Przygotowanie stanowiska pomiarowego (p. 1.1)}
+
+Badaliśmy mieszacz ZFM-2000. Na wejście R mieszacza podaliśmy sygnał z generatora
+SMBV100A, a na wejście L sygnał z generatora ESG-D2000A. Wyjście X mieszacza
+podłączyliśmy do analizatora widma N9322C.
+
+Ustawienia z karty zadań:
+\begin{itemize}
+  \item częstotliwość sygnału RF: $f_{RF} = 1900\MHz$,
+  \item częstotliwość sygnału LO: $f_{LO} = 1700\MHz$, poziom $P_{LO} = 7\dBm$,
+  \item poziom sygnału RF: \UZUP{ile dBm ustawiliśmy na SMBV100A? (max 10 dBm)},
+  \item na ekranie miały być widoczne co najmniej 3 harmoniczne sygnału RF
+        ($1900$, $3800$ i $5700\MHz$).
+\end{itemize}
+
+Żeby zmieściły się trzy harmoniczne RF, ustawiliśmy analizator na zakres od
+$0{,}15\GHz$ do $5{,}8\GHz$ (środek $2{,}975\GHz$, span $5{,}65\GHz$),
+RBW $= 300\,\mathrm{kHz}$, poziom odniesienia $-5\dBm$ i tłumik $15\dB$.
+Przy takich ustawieniach żaden prążek nie wychodził poza ekran, a najsłabsze
+składowe były jeszcze widoczne nad szumem.
+
+\subsection{Obserwacja sygnałów na wyjściu mieszacza (p. 1.2)}
+
+Na rysunku~\ref{fig:o1_widok} widać całe widmo na wyjściu mieszacza.
+Najsilniejszy prążek to składowa różnicowa $f_{IF} = f_{RF} - f_{LO} = 200\MHz$,
+czyli to, co chcemy dostać z mieszacza. Poza nią widać dużo innych prążków.
+Żeby dokładnie zmierzyć ich poziomy, każdą składową oglądaliśmy osobno
+w paśmie $10\MHz$ z RBW $= 1\,\mathrm{kHz}$ (rys.~\ref{fig:o1_zoom}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{1_2_widok_0_15-5_8GHz_800.jpg}
+\caption{Widmo na wyjściu X mieszacza w zakresie $0{,}15$--$5{,}8\GHz$
+($f_{RF}=1900\MHz$, $f_{LO}=1700\MHz$)}
+\label{fig:o1_widok}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_IF_200MHz_801.jpg}\caption{200 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_suma_3600MHz_802.jpg}\caption{3600 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_LO_1700MHz_803.jpg}\caption{1700 MHz}\end{subfigure}
+
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_RF_1900MHz_804.jpg}\caption{1900 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_1500MHz_806.jpg}\caption{1500 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_2100MHz_805.jpg}\caption{2100 MHz}\end{subfigure}
+
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_2300MHz_808.jpg}\caption{2300 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_3800MHz_807.jpg}\caption{3800 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_2_5700MHz_819.jpg}\caption{5700 MHz}\end{subfigure}
+\caption{Poszczególne składowe na wyjściu mieszacza (bez modulacji)}
+\label{fig:o1_zoom}
+\end{figure}
+
+Wszystkie zmierzone składowe zebraliśmy w tabeli~\ref{tab:o1_skladowe}.
+Częstotliwość każdej z nich da się zapisać jako $|p\,f_{RF} \pm q\,f_{LO}|$
+(wzór (18) z instrukcji).
+
+\begin{table}[H]
+\centering
+\caption{Składowe na wyjściu mieszacza, $f_{RF}=1900\MHz$, $f_{LO}=1700\MHz$}
+\label{tab:o1_skladowe}
+\begin{tabular}{rllrc}
+\toprule
+$f$ [MHz] & skąd się bierze & rodzaj składowej & poziom [dBm] & zrzut \\
+\midrule
+200  & $f_{RF}-f_{LO}$    & pożądana (różnicowa, IF)        & $-7{,}07$  & 801 \\
+3600 & $f_{RF}+f_{LO}$    & pożądana (sumacyjna)            & $-18{,}19$ & 802 \\
+1700 & $f_{LO}$           & przenikanie LO $\to$ X          & $-47{,}82$ & 803 \\
+1900 & $f_{RF}$           & przenikanie RF $\to$ X          & ok. $-26$\,$^{*}$ & 804 \\
+1500 & $2f_{LO}-f_{RF}$   & nieliniowość mieszacza          & $-57{,}75$ & 806 \\
+2100 & $2f_{RF}-f_{LO}$   & nieliniowość mieszacza          & $-57{,}17$ & 805 \\
+2300 & $3f_{RF}-2f_{LO}$  & nieliniowość mieszacza          & $-53{,}69$ & 808 \\
+3800 & $2f_{RF}$          & 2. harmoniczna RF               & $-66{,}88$ & 807 \\
+5700 & $3f_{RF}$          & 3. harmoniczna RF               & $-30{,}88$ & 819 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{*}$ na zrzucie 804 nie widać wartości markera, poziom odczytany z siatki ekranu}
+\end{table}
+
+% UWAGA: 5700 MHz (-30,9 dBm) jest dużo silniejsze niż 3800 MHz (-66,9 dBm).
+% Możliwe, że to harmoniczna samego generatora SMBV100A, a nie mieszacza.
+% Warto to krótko skomentować.
+\UZUP{krótki komentarz, dlaczego 3. harmoniczna RF (5700 MHz) jest tak silna -- np. pochodzi z generatora}
+
+\paragraph{Izolacja.}
+Izolację liczymy jako różnicę poziomu sygnału podanego na wejście i poziomu tego
+samego sygnału, który przeniknął na wyjście X (wzory (19) i (20) z instrukcji,
+w dB to po prostu odejmowanie):
+\begin{align*}
+d_{L\to X} &= P_{LO} - P_X(f_{LO}) = 7\dBm - (-47{,}82\dBm) = 54{,}8\dB,\\
+d_{R\to X} &= P_{RF} - P_X(f_{RF}) = \UZUP{$P_{RF}$} - (-26\dBm) = \UZUP{wynik}.
+\end{align*}
+% Jeżeli P_RF = 0 dBm, to d_RX ≈ 26 dB. Dla porównania: na VNA (p. 3.1B, Osoba 3)
+% izolacja R->X przy 1,9 GHz wyszła ok. 26 dB – czyli by się zgadzało.
+
+Izolacja L$\to$X jest dużo większa niż R$\to$X. \UZUP{1--2 zdania komentarza}
+
+\paragraph{Nachylenie przemiany.}
+Nachylenie (straty) przemiany to różnica poziomu sygnału RF na wejściu i poziomu
+składowej IF na wyjściu (wzór (22) z instrukcji):
+\[
+d_{conv} = P_{RF} - P_{IF} = \UZUP{$P_{RF}$} - (-7{,}07\dBm) = \UZUP{wynik}.
+\]
+% Jeżeli P_RF = 0 dBm, to d_conv ≈ 7,1 dB – typowa wartość wg instrukcji to 6–7 dB.
+
+\subsection{Obserwacja sygnałów w obecności modulacji 16QAM (p. 1.3)}
+
+Następnie na generatorze SMBV100A włączyliśmy modulację 16QAM
+\UZUP{jaka przepływność / szybkość symbolowa?} i powtórzyliśmy pomiary
+(rys.~\ref{fig:o1_qam}, tab.~\ref{tab:o1_qam}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_IF_200MHz_809.jpg}\caption{200 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_suma_3600MHz_811.jpg}\caption{3600 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_LO_1700MHz_812.jpg}\caption{1700 MHz}\end{subfigure}
+
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_RF_1900MHz_813.jpg}\caption{1900 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_1500MHz_815.jpg}\caption{1500 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_2100MHz_814.jpg}\caption{2100 MHz}\end{subfigure}
+
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_2300MHz_817.jpg}\caption{2300 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_3800MHz_816.jpg}\caption{3800 MHz}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_3_5700MHz_818.jpg}\caption{5700 MHz}\end{subfigure}
+\caption{Składowe na wyjściu mieszacza przy modulacji 16QAM sygnału RF (span $30\MHz$)}
+\label{fig:o1_qam}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Składowe na wyjściu mieszacza przy modulacji 16QAM}
+\label{tab:o1_qam}
+\begin{tabular}{rlccc}
+\toprule
+$f$ [MHz] & skąd się bierze & czy widać modulację? & poziom szczytu [dBm] & zrzut \\
+\midrule
+200  & $f_{RF}-f_{LO}$   & tak & $-28{,}22$ & 809 \\
+3600 & $f_{RF}+f_{LO}$   & tak & $-39{,}07$ & 811 \\
+1700 & $f_{LO}$          & \textbf{nie} & $-47{,}73$ & 812 \\
+1900 & $f_{RF}$          & tak & $-46{,}20$ & 813 \\
+1500 & $2f_{LO}-f_{RF}$  & tak & $-76{,}50$ & 815 \\
+2100 & $2f_{RF}-f_{LO}$  & tak & $-78{,}42$ & 814 \\
+2300 & $3f_{RF}-2f_{LO}$ & tak & $-80{,}19$ & 817 \\
+3800 & $2f_{RF}$         & tak & $-83{,}08$ & 816 \\
+5700 & $3f_{RF}$         & tak & $-56{,}92$ & 818 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% Uwaga: zrzuty 814, 816, 817 mają RBW = 100 Hz, a 815 RBW = 300 Hz (reszta 1 kHz),
+% więc poziomy szczytów nie są do końca porównywalne między sobą.
+% Zapasowe zrzuty (dublet): 810, 821, 822, 823, 824 – są w img/ z dopiskiem _dubel.
+
+Modulacja pojawia się na wszystkich składowych, w których „bierze udział” sygnał RF.
+Jedynie prążek LO ($1700\MHz$) jest dalej wąski, bo sygnał z generatora LO nie był
+modulowany i przenika na wyjście bezpośrednio.
+% Teoretycznie składowe wyższych rzędów (2fRF-fLO, 3fRF) powinny mieć szersze widmo
+% niż IF, bo nieliniowość "mnoży" modulację. Na zrzutach słabe składowe giną
+% częściowo w szumie, więc trudno to jednoznacznie stwierdzić – sprawdzić i opisać.
+\UZUP{czy widmo składowych wyższych rzędów jest szersze niż IF?}
+
+Poziomy szczytów są dużo niższe niż w punkcie 1.2 (np. IF: $-28{,}2\dBm$ zamiast
+$-7{,}1\dBm$). Nie oznacza to, że mieszacz gorzej działa -- przy modulacji moc
+sygnału rozkłada się na całe pasmo, a analizator z wąskim filtrem RBW pokazuje
+tylko jego mały kawałek.
+
+\UZUP{ewentualnie 1--2 zdania własnego komentarza}

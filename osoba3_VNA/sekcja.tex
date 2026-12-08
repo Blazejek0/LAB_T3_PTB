@@ -1,0 +1,271 @@
+% ============================================================
+% OSOBA 3 – Punkty 3.1, 3.2, 3.3 (wektorowy analizator sieci ZND)
+%
+% Tekst poniżej to SZKIC – można go przerabiać, skracać, pisać po swojemu.
+% Wszystkie liczby są odczytane z markerów na zrzutach z VNA.
+% Czerwone \UZUP{...} = coś do uzupełnienia / sprawdzenia.
+% ============================================================
+
+\section{Pomiary wektorowym analizatorem sieci}
+
+Do pomiarów w tej części użyliśmy wektorowego analizatora sieci R\&S ZND.
+Moc sygnału z analizatora wynosiła $0\dBm$. Niewykorzystywane wrota badanych
+elementów zamykaliśmy obciążeniem dopasowanym ($50\,\Omega$), żeby sygnały
+przenikające między wrotami nie psuły pomiaru.
+\UZUP{czy przed pomiarami robiliśmy kalibrację? jeśli tak -- dopisać}
+
+% ------------------------------------------------------------
+\subsection{Pomiary mieszacza (p. 3.1)}
+
+\paragraph{A. Dopasowanie wejścia R.}
+Mierzyliśmy współczynnik odbicia $S_{11}$ od strony wejścia R. Na wejście L był podany
+sygnał $7\dBm$ o częstotliwości $1700\MHz$ (tak jak przy normalnej pracy mieszacza).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3_1A_dopasowanie_R_10MHz-2GHz.jpeg}
+\caption{Moduł $S_{11}$ wejścia R mieszacza, $10\MHz$--$2\GHz$ ($P_{LO}=7\dBm$, $f_{LO}=1700\MHz$)}
+\label{fig:o3_s11_mieszacz}
+\end{figure}
+% Jest też drugi zrzut 3_1A_dopasowanie_R_100MHz-2GHz.jpeg (prawie to samo,
+% od 100 MHz) – wystarczy jeden.
+
+\begin{table}[H]
+\centering
+\caption{Wybrane wartości $|S_{11}|$ wejścia R mieszacza}
+\begin{tabular}{rr}
+\toprule
+$f$ [GHz] & $|S_{11}|$ [dB] \\
+\midrule
+1,041 & $-10{,}75$ \\
+1,188 & $-14{,}31$ \\
+1,352 & $-17{,}64$ \\
+1,489 & $-16{,}37$ \\
+1,658 & $-12{,}61$ \\
+1,722 & $-10{,}83$ \\
+1,834 & $-11{,}64$ \\
+2,000 & $-11{,}38$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dla małych częstotliwości dopasowanie jest słabe (przy $10\MHz$ ok. $-2\dB$,
+czyli prawie cała moc się odbija). Od ok. $100\MHz$ do $1\GHz$ $|S_{11}|$
+wynosi mniej więcej od $-8$ do $-10\dB$. Najlepsze dopasowanie jest w okolicy
+$1{,}35\GHz$ ($-17{,}6\dB$). Dla naszej częstotliwości RF $1{,}9\GHz$
+$|S_{11}| \approx -11\dB$, czyli odbija się ok. 8\% mocy -- jest to akceptowalne.
+\UZUP{ewentualnie własny komentarz}
+
+\paragraph{B. Izolacja R$\to$X.}
+Mierzyliśmy transmisję $S_{21}$ z wejścia R na wyjście X w zakresie
+$10\MHz$--$2\GHz$, przy sygnale na wejściu L: $7\dBm$, $1700\MHz$.
+Izolacja to po prostu $-|S_{21}|$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3_1B_izolacja_R-X.jpeg}
+\caption{Transmisja $|S_{21}|$ z wejścia R na wyjście X mieszacza}
+\label{fig:o3_izolacja}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Izolacja R$\to$X mieszacza}
+\begin{tabular}{rrr}
+\toprule
+$f$ & $|S_{21}|$ [dB] & izolacja [dB] \\
+\midrule
+$10\MHz$      & ok. $-13$ (z wykresu) & ok. 13 \\
+$385$--$403\MHz$ & $-32{,}8$ & 32,8 \\
+$975$--$993\MHz$ & $-32{,}8$ & 32,8 \\
+$1{,}445\GHz$ & $-52{,}32$ & 52,3 \\
+$1{,}500\GHz$ & $-33{,}79$ & 33,8 \\
+$1{,}700\GHz$ & $-25{,}94$ & 25,9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Izolacja zmienia się z częstotliwością. Dla małych częstotliwości jest słaba (ok. $13\dB$),
+w zakresie ok. $0{,}2$--$1{,}1\GHz$ jest prawie stała (ok. $33\dB$), przy $1{,}445\GHz$
+jest głęboki dołek do $-52\dB$, a powyżej $1{,}5\GHz$ izolacja spada do ok. $26\dB$.
+
+Skąd te wahania: mieszacz w środku ma transformatory i mostek diodowy, które są
+„zrównoważone” -- sygnał z wejścia R powinien się na wyjściu X sam znosić.
+To równoważenie nie jest idealne i zależy od częstotliwości. W miejscu dołka
+($1{,}445\GHz$) sygnały przenikające różnymi drogami akurat się prawie całkowicie znoszą.
+Dodatkowo wejścia nie są idealnie dopasowane, więc odbicia w kablach też dokładają
+swoje pofalowania.
+% Dla porównania z p. 1.2 (Osoba 1): przy 1,9 GHz izolacja z VNA wychodzi ok. 26 dB
+% (wykres przy prawej krawędzi) – można sprawdzić, czy zgadza się z analizatorem widma.
+
+% ------------------------------------------------------------
+\subsection{Pomiary filtru HMC/LMC (p. 3.2)}
+
+\paragraph{A. Moduł i faza transmitancji.}
+Moduł $|S_{21}|$ zmierzyliśmy w zakresie od $0{,}1\MHz$ do $650\MHz$
+(rys.~\ref{fig:o3_lpf}). Jest to filtr dolnoprzepustowy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3_2A_filtr_modul.jpeg}
+\caption{Moduł transmitancji filtru, $0{,}1$--$650\MHz$}
+\label{fig:o3_lpf}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Odczyty z markerów (rys.~\ref{fig:o3_lpf})}
+\begin{tabular}{crr}
+\toprule
+marker & $f$ [MHz] & $|S_{21}|$ [dB] \\
+\midrule
+M1 & 46,22 & $-3{,}00$ \\
+M3 & 47,78 & $-10{,}01$ \\
+M4 & 51,22 & $-30{,}00$ \\
+M2 & 58,99 & $-59{,}88 \approx -60$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na tej podstawie:
+\begin{itemize}
+  \item pasmo 3\,dB: od $0$ do $f_{3dB} = 46{,}22\MHz$, czyli $B_{3dB} = 46{,}22\MHz$,
+  \item początek pasma zaporowego (poziom $-60\dB$ z karty zadań): $58{,}99\MHz$,
+        czyli $B_{60dB} = 58{,}99\MHz$,
+  \item nachylenie charakterystyki między $-10$ a $-30\dB$:
+  \[
+  \frac{-30\dB - (-10\dB)}{51{,}22\MHz - 47{,}78\MHz} = \frac{-20\dB}{3{,}44\MHz} \approx -5{,}8\,\mathrm{dB/MHz},
+  \]
+  \item współczynnik prostokątności (wzór (1) z instrukcji):
+  \[
+  W_{60/3} = \frac{B_{60dB}}{B_{3dB}} = \frac{58{,}99}{46{,}22} \approx 1{,}28 .
+  \]
+\end{itemize}
+Współczynnik prostokątności jest bardzo bliski idealnej wartości 1, czyli filtr ma
+bardzo strome zbocze -- tłumienie rośnie od $3\dB$ do $60\dB$ na odcinku niecałych
+$13\MHz$. W paśmie zaporowym tłumienie wynosi ok. $85$--$90\dB$ i lekko maleje
+z częstotliwością.
+\UZUP{ewentualnie: porównać z typowymi wartościami 8--15 z instrukcji}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3_2A_filtr_faza.jpeg}
+\caption{Faza transmitancji filtru, $0{,}1$--$650\MHz$}
+\label{fig:o3_lpf_faza}
+\end{figure}
+
+Wykres fazy (rys.~\ref{fig:o3_lpf_faza}) ma dwie części. W paśmie przepustowym
+(do ok. $46\MHz$) faza maleje liniowo i co chwilę „przeskakuje” z $-180^\circ$
+na $+180^\circ$ -- to tylko sposób wyświetlania (analizator pokazuje fazę w zakresie
+$\pm180^\circ$), w rzeczywistości faza cały czas maleje. W paśmie zaporowym przebieg jest
+bardzo poszarpany, bo sygnał na wyjściu filtru jest wtedy na poziomie szumu
+(ok. $-85\dB$) i analizator nie jest w stanie poprawnie zmierzyć fazy -- wynik jest
+praktycznie przypadkowy.
+
+\paragraph{B. Faza w paśmie przepustowym i grupowy czas przejścia.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3_2B_faza_pasmo_przepustowe.jpeg}
+\caption{Faza transmitancji filtru w paśmie przepustowym, $0{,}1$--$46{,}3\MHz$}
+\label{fig:o3_faza_pp}
+\end{figure}
+
+W paśmie przepustowym (rys.~\ref{fig:o3_faza_pp}) faza maleje prawie liniowo,
+więc filtr w tym paśmie mało zniekształca sygnał. Grupowy czas przejścia liczymy
+metodą różnicową (wzór (3) z instrukcji):
+\[
+\tau_g = -\frac{\Delta\varphi}{360^\circ \cdot \Delta f}.
+\]
+Przy liczeniu $\Delta\varphi$ trzeba pamiętać o skokach o $360^\circ$ między markerami.
+
+\begin{table}[H]
+\centering
+\caption{Grupowy czas przejścia filtru}
+\label{tab:o3_tau}
+\begin{tabular}{llrrr}
+\toprule
+od & do & $\Delta f$ [MHz] & $\Delta\varphi$ [$^\circ$] & $\tau_g$ [ns] \\
+\midrule
+start: $0{,}1\MHz$, $\approx 0^\circ$ & M1: $13{,}008\MHz$, $135{,}0^\circ$  & 12,91 & $-225$ & 48,4 \\
+M1: $13{,}008\MHz$, $135{,}0^\circ$ & M2: $27{,}526\MHz$, $-135{,}0^\circ$ & 14,52 & $-270$ & 51,7 \\
+M2: $27{,}526\MHz$, $-135{,}0^\circ$ & M3: $31{,}858\MHz$, $135{,}0^\circ$ & 4,33  & $-90$  & 57,7 \\
+M3: $31{,}858\MHz$, $135{,}0^\circ$ & M4: $42{,}459\MHz$, $-135{,}0^\circ$ & 10,60 & $-270$ & 70,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% Skoki fazy: między startem a M1 jest jeden skok (+360), między M2 a M3 też jeden.
+% Np. M2->M3: -135 -> +135 wygląda jak +270, ale po skoku to -135 -> -225, czyli -90.
+% Faza na starcie (0,1 MHz) odczytana z wykresu, więc ten punkt jest najmniej dokładny.
+
+Grupowy czas przejścia wynosi ok. $50\,\mathrm{ns}$ na początku pasma i rośnie do
+ok. $70\,\mathrm{ns}$ przy krawędzi pasma przepustowego. Czyli w środku pasma filtr
+opóźnia wszystkie częstotliwości mniej więcej tak samo, a przy krawędzi bardziej.
+Jest to typowe dla filtrów o stromym zboczu. Dla sygnałów zajmujących całe pasmo
+oznacza to pewne zniekształcenia, bo różne składowe docierają z różnym opóźnieniem.
+
+\paragraph{C. Dopasowanie filtru.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{3_2C_dopasowanie_filtra.jpeg}
+\caption{Moduł $S_{11}$ filtru w paśmie przepustowym, $0{,}1$--$46{,}3\MHz$}
+\label{fig:o3_s11_filtr}
+\end{figure}
+
+W całym paśmie przepustowym $|S_{11}|$ jest poniżej ok. $-16\dB$, czyli filtr jest
+dobrze dopasowany (odbija się mniej niż ok. 2,5\% mocy). Na wykresie widać kilka
+„garbów” i głębokie minima przy $8{,}82\MHz$ ($-62{,}3\dB$) i $42{,}03\MHz$
+($-41{,}3\dB$) -- dla tych częstotliwości filtr jest prawie idealnie dopasowany.
+Takie pofalowanie jest typowe dla filtrów zbudowanych z kilku elementów LC.
+
+% ------------------------------------------------------------
+\subsection{Pomiary filtru dupleksowego (p. 3.3)}
+
+Zmierzyliśmy moduł transmitancji filtru dupleksowego w zakresie
+$1500$--$2200\MHz$ dla trzech par wrót: TX--ANT, RX--ANT i TX--RX.
+Nieużywane wrota były zamknięte obciążeniem dopasowanym.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{3_3_TX-ANT.jpeg}\caption{TX $\to$ ANT}\end{subfigure}
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{3_3_RX-ANT.jpeg}\caption{RX $\to$ ANT}\end{subfigure}
+
+\begin{subfigure}{0.6\textwidth}\includegraphics[width=\linewidth]{3_3_TX-RX.jpeg}\caption{TX $\to$ RX}\end{subfigure}
+\caption{Moduł transmitancji filtru dupleksowego, $1{,}5$--$2{,}2\GHz$}
+\label{fig:o3_duplekser}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Parametry filtru dupleksowego (z funkcji „Bandpass” analizatora, poziom $-3\dB$)}
+\label{tab:o3_duplekser}
+\begin{tabular}{lccc}
+\toprule
+ & TX--ANT & RX--ANT & TX--RX \\
+\midrule
+dolna krawędź [GHz]  & 1,8026 & 1,7031 & -- \\
+górna krawędź [GHz]  & 1,8874 & 1,7879 & -- \\
+częst. środkowa [GHz] & 1,8445 & 1,7450 & -- \\
+szerokość pasma [MHz] & 84,8 & 84,9 & -- \\
+straty w paśmie [dB] & 1,67 & 1,50 & -- \\
+izolacja [dB] & -- & -- & $\geq 54{,}3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Filtr dupleksowy działa zgodnie z oczekiwaniami:
+\begin{itemize}
+  \item droga TX$\to$ANT przepuszcza pasmo nadawcze $1803$--$1887\MHz$
+        z małymi stratami ($1{,}7\dB$),
+  \item droga RX$\to$ANT przepuszcza pasmo odbiorcze $1703$--$1788\MHz$
+        z małymi stratami ($1{,}5\dB$),
+  \item między TX a RX sygnał jest silnie tłumiony -- w najgorszym miejscu
+        (ok. $1{,}8\GHz$, czyli między pasmami) tłumienie wynosi $54{,}3\dB$,
+        a w samych pasmach TX i RX jest jeszcze większe.
+\end{itemize}
+Oba pasma mają prawie taką samą szerokość (ok. $85\MHz$) i są przesunięte o ok. $100\MHz$.
+Pasmo nadawcze leży wyżej niż odbiorcze. Na charakterystyce TX--ANT zbocze od strony
+pasma RX jest bardzo strome -- dzięki temu sygnał z nadajnika nie przedostaje się do
+odbiornika.
+\UZUP{ewentualnie: do jakiego systemu może pasować (np. LTE pasmo 3: UL 1710--1785, DL 1805--1880 MHz)}
