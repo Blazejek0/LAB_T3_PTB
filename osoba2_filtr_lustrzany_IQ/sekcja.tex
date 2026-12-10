@@ -36,6 +36,7 @@ d_{conv,\,filtr} = P_{RF} - (-7{,}89\dBm) = 0\dBm - (-7{,}89\dBm) = 7{,}89\dB .
 \centering
 \includegraphics[width=0.6\textwidth]{1_4_150-500MHz_828.jpg}
 \caption{Widmo z filtrem w zakresie $150$--$500\MHz$}
+% Były jeszcze dwa podobne zrzuty: img/1_4_150-500MHz_826.jpg i _827.jpg
 \label{fig:o2_lpf_zoom}
 \end{figure}
 
@@ -43,7 +44,7 @@ W zakresie $150$--$500\MHz$ (rys.~\ref{fig:o2_lpf_zoom}) poza IF widać jeszcze 
 prążki ok. $300\MHz$ i $400\MHz$. Składowa $400\MHz = 2f_{RF}-2f_{LO}$ to produkt
 nieliniowy, który leży w paśmie przepustowym filtru, więc filtr go nie usuwa.
 Prążek $300\MHz$ nie pasuje do żadnej prostej kombinacji $f_{RF}$ i $f_{LO}$, więc
-najpewniej jest to zakłócenie z generatora. Oba prążki są ok. $60$--$70\dB$ słabsze od IF.
+najpewniej jest to zakłócenie z generatora \UZUP{sprawdzić, czy to wyjaśnienie pasuje; są jeszcze zrzuty 826 i 827 z tego zakresu -- dodać, jeśli coś na nich zmienialiście}. Oba prążki są ok. $60$--$70\dB$ słabsze od IF.
 
 % ------------------------------------------------------------
 \subsection{Wpływ sygnału lustrzanego (p. 1.5)}
@@ -57,7 +58,7 @@ czyli dokładnie na częstotliwość pośrednią.
 
 Trzeci generator (HP 8648B) podłączyliśmy przez sumator tak, żeby jego sygnał dodawał się
 do sygnału z SMBV100A przed wejściem R mieszacza. Ustawiliśmy na nim
-$f = 1500\MHz$ i modulację FM o dewiacji $0{,}19\MHz$.
+$f = 1500\MHz$ i modulację FM o dewiacji $0{,}19\MHz$ \UZUP{dopisać poziom sygnału z HP, jeśli ktoś pamięta}.
 
 \begin{figure}[H]
 \centering
@@ -94,6 +95,7 @@ rysunek & włączone sygnały & poziom [dBm] \\
 \bottomrule
 \end{tabular}
 \end{table}
+\UZUP{sprawdzić tabelę: pewne są wiersze 1--2, wiersze 3--5 odczytane tylko z kształtu widma}
 % Podpowiedź do komentarza: na 830 widać wąski "podwójny" prążek – to FM z małą
 % dewiacją 0,19 MHz. Na 833 i 834 jest szeroki "garb" (ok. ±7 MHz) – sprawdzić,
 % czy nie była wtedy włączona modulacja 16QAM na SMBV100A.
@@ -140,7 +142,7 @@ $\frac{2}{3}$, czyli $v = \frac{2}{3}c$. Stąd:
 f_{LO} = \frac{v}{\lambda} = \frac{\frac{2}{3}\cdot 299\,792\,458\,\mathrm{m/s}}{0{,}212\,\mathrm{m}}
 \approx 942{,}7\MHz .
 \]
-Taką samą częstotliwość ustawiliśmy na obu generatorach (RF i LO): $942\MHz$, więc na wyjściu mieszaczy od razu
+Taką samą częstotliwość ustawiliśmy na obu generatorach (RF i LO): $942\MHz$ \UZUP{sprawdzić: 942 czy 943 MHz}, więc na wyjściu mieszaczy od razu
 dostajemy sygnał w paśmie podstawowym.
 % Można dopisać: warunek 90° spełniają też częstotliwości 3x, 5x większe
 % (3/4 λ, 5/4 λ ...), ale wtedy np. przesunięcie wynosi 270°.
@@ -166,11 +168,11 @@ czyli tak jak powinno być dla QPSK -- każda ze składowych I i Q niesie jeden 
 \centering
 \begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_1_osc_3_IQ_znieksztalcone.png}\caption{przebiegi czasowe}\end{subfigure}
 \begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_1_osc_4_XY_konstelacja.png}\caption{tryb X-Y (konstelacja)}\end{subfigure}
-\caption{Składowe I/Q po wprowadzeniu zniekształcenia}
+\caption{Składowe I/Q po wprowadzeniu zniekształcenia \UZUP{jakiego?}}
 \label{fig:o2_znieksz}
 \end{figure}
 
-Po wprowadzeniu zniekształcenia w kanale I (żółty)
+Po wprowadzeniu zniekształcenia \UZUP{opisać, co zmieniliśmy w układzie} w kanale I (żółty)
 zamiast dwóch poziomów widać cztery -- do składowej I „przecieka” część składowej Q.
 Dzieje się tak, gdy przesunięcie fazy między sygnałami LO nie wynosi dokładnie $90^\circ$.
 Kanał Q dalej ma dwa poziomy. W trybie X-Y (rys.~\ref{fig:o2_znieksz}b) konstelacja
