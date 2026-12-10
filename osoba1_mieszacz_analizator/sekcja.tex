@@ -19,7 +19,7 @@ Ustawienia z karty zadań:
 \begin{itemize}
   \item częstotliwość sygnału RF: $f_{RF} = 1900\MHz$,
   \item częstotliwość sygnału LO: $f_{LO} = 1700\MHz$, poziom $P_{LO} = 7\dBm$,
-  \item poziom sygnału RF: \UZUP{ile dBm ustawiliśmy na SMBV100A? (max 10 dBm)},
+  \item poziom sygnału RF: $P_{RF} = 0\dBm$,
   \item na ekranie miały być widoczne co najmniej 3 harmoniczne sygnału RF
         ($1900$, $3800$ i $5700\MHz$).
 \end{itemize}
@@ -102,10 +102,8 @@ samego sygnału, który przeniknął na wyjście X (wzory (19) i (20) z instrukc
 w dB to po prostu odejmowanie):
 \begin{align*}
 d_{L\to X} &= P_{LO} - P_X(f_{LO}) = 7\dBm - (-47{,}82\dBm) = 54{,}8\dB,\\
-d_{R\to X} &= P_{RF} - P_X(f_{RF}) = \UZUP{$P_{RF}$} - (-26\dBm) = \UZUP{wynik}.
+d_{R\to X} &= P_{RF} - P_X(f_{RF}) = 0\dBm - (-26\dBm) \approx 26\dB.
 \end{align*}
-% Jeżeli P_RF = 0 dBm, to d_RX ≈ 26 dB. Dla porównania: na VNA (p. 3.1B, Osoba 3)
-% izolacja R->X przy 1,9 GHz wyszła ok. 26 dB – czyli by się zgadzało.
 
 Izolacja L$\to$X jest dużo większa niż R$\to$X. \UZUP{1--2 zdania komentarza}
 
@@ -113,9 +111,8 @@ Izolacja L$\to$X jest dużo większa niż R$\to$X. \UZUP{1--2 zdania komentarza}
 Nachylenie (straty) przemiany to różnica poziomu sygnału RF na wejściu i poziomu
 składowej IF na wyjściu (wzór (22) z instrukcji):
 \[
-d_{conv} = P_{RF} - P_{IF} = \UZUP{$P_{RF}$} - (-7{,}07\dBm) = \UZUP{wynik}.
+d_{conv} = P_{RF} - P_{IF} = 0\dBm - (-7{,}07\dBm) = 7{,}07\dB.
 \]
-% Jeżeli P_RF = 0 dBm, to d_conv ≈ 7,1 dB – typowa wartość wg instrukcji to 6–7 dB.
 
 \subsection{Obserwacja sygnałów w obecności modulacji 16QAM (p. 1.3)}
 

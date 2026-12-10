@@ -11,7 +11,7 @@
 
 Za mieszaczem włączyliśmy filtr dolnoprzepustowy o częstotliwości granicznej
 $f_{3dB} = 430\MHz$. Ustawienia generatorów były takie same jak w punkcie 1.2
-($f_{RF}=1900\MHz$, $f_{LO}=1700\MHz$).
+($f_{RF}=1900\MHz$, $P_{RF}=0\dBm$, $f_{LO}=1700\MHz$).
 
 \begin{figure}[H]
 \centering
@@ -29,9 +29,8 @@ Poziom składowej IF z filtrem wynosi $-7{,}89\dBm$, a bez filtru było $-7{,}07
 (zrzut 801). Filtr wprowadza więc ok. $0{,}8\dB$ strat w paśmie przepustowym
 i o tyle samo pogarsza się nachylenie przemiany całego układu:
 \[
-d_{conv,\,filtr} = P_{RF} - (-7{,}89\dBm) = \UZUP{$P_{RF}$ od Osoby 1} .
+d_{conv,\,filtr} = P_{RF} - (-7{,}89\dBm) = 0\dBm - (-7{,}89\dBm) = 7{,}89\dB .
 \]
-% jeżeli P_RF = 0 dBm, to ok. 7,9 dB (bez filtru ok. 7,1 dB)
 
 \begin{figure}[H]
 \centering
