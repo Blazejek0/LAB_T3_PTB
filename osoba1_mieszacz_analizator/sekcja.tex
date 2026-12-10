@@ -71,24 +71,24 @@ Częstotliwość każdej z nich da się zapisać jako $|p\,f_{RF} \pm q\,f_{LO}|
 \centering
 \caption{Składowe na wyjściu mieszacza, $f_{RF}=1900\MHz$, $f_{LO}=1700\MHz$}
 \label{tab:o1_skladowe}
-\begin{tabular}{rllrc}
+\begin{tabular}{rllr}
 \toprule
-$f$ [MHz] & skąd się bierze & rodzaj składowej & poziom [dBm] & zrzut \\
+$f$ [MHz] & skąd się bierze & rodzaj składowej & poziom [dBm] \\
 \midrule
-200  & $f_{RF}-f_{LO}$    & pożądana (różnicowa, IF)        & $-7{,}07$  & 801 \\
-3600 & $f_{RF}+f_{LO}$    & pożądana (sumacyjna)            & $-18{,}19$ & 802 \\
-1700 & $f_{LO}$           & przenikanie LO $\to$ X          & $-47{,}82$ & 803 \\
-1900 & $f_{RF}$           & przenikanie RF $\to$ X          & ok. $-26$\,$^{*}$ & 804 \\
-1500 & $2f_{LO}-f_{RF}$   & nieliniowość mieszacza          & $-57{,}75$ & 806 \\
-2100 & $2f_{RF}-f_{LO}$   & nieliniowość mieszacza          & $-57{,}17$ & 805 \\
-2300 & $3f_{RF}-2f_{LO}$  & nieliniowość mieszacza          & $-53{,}69$ & 808 \\
-3800 & $2f_{RF}$          & 2. harmoniczna RF               & $-66{,}88$ & 807 \\
-5700 & $3f_{RF}$          & 3. harmoniczna RF               & $-30{,}88$ & 819 \\
+200  & $f_{RF}-f_{LO}$    & pożądana (różnicowa, IF)        & $-7{,}07$  \\
+3600 & $f_{RF}+f_{LO}$    & pożądana (sumacyjna)            & $-18{,}19$ \\
+1700 & $f_{LO}$           & przenikanie LO $\to$ X          & $-47{,}82$ \\
+1900 & $f_{RF}$           & przenikanie RF $\to$ X          & ok. $-26$\,$^{*}$ \\
+1500 & $2f_{LO}-f_{RF}$   & nieliniowość mieszacza          & $-57{,}75$ \\
+2100 & $2f_{RF}-f_{LO}$   & nieliniowość mieszacza          & $-57{,}17$ \\
+2300 & $3f_{RF}-2f_{LO}$  & nieliniowość mieszacza          & $-53{,}69$ \\
+3800 & $2f_{RF}$          & 2. harmoniczna RF               & $-66{,}88$ \\
+5700 & $3f_{RF}$          & 3. harmoniczna RF               & $-30{,}88$ \\
 \bottomrule
 \end{tabular}
 
 \smallskip
-{\footnotesize $^{*}$ na zrzucie 804 nie widać wartości markera, poziom odczytany z siatki ekranu}
+{\footnotesize $^{*}$ poziom odczytany z siatki ekranu (marker nie pokazał wartości)}
 \end{table}
 
 % UWAGA: 5700 MHz (-30,9 dBm) jest dużo silniejsze niż 3800 MHz (-66,9 dBm).
@@ -140,19 +140,19 @@ Następnie na generatorze SMBV100A włączyliśmy modulację 16QAM i powtórzyli
 \centering
 \caption{Składowe na wyjściu mieszacza przy modulacji 16QAM}
 \label{tab:o1_qam}
-\begin{tabular}{rlccc}
+\begin{tabular}{rlcc}
 \toprule
-$f$ [MHz] & skąd się bierze & czy widać modulację? & poziom szczytu [dBm] & zrzut \\
+$f$ [MHz] & skąd się bierze & czy widać modulację? & poziom szczytu [dBm] \\
 \midrule
-200  & $f_{RF}-f_{LO}$   & tak & $-28{,}22$ & 809 \\
-3600 & $f_{RF}+f_{LO}$   & tak & $-39{,}07$ & 811 \\
-1700 & $f_{LO}$          & \textbf{nie} & $-47{,}73$ & 812 \\
-1900 & $f_{RF}$          & tak & $-46{,}20$ & 813 \\
-1500 & $2f_{LO}-f_{RF}$  & tak & $-76{,}50$ & 815 \\
-2100 & $2f_{RF}-f_{LO}$  & tak & $-78{,}42$ & 814 \\
-2300 & $3f_{RF}-2f_{LO}$ & tak & $-80{,}19$ & 817 \\
-3800 & $2f_{RF}$         & tak & $-83{,}08$ & 816 \\
-5700 & $3f_{RF}$         & tak & $-56{,}92$ & 818 \\
+200  & $f_{RF}-f_{LO}$   & tak & $-28{,}22$ \\
+3600 & $f_{RF}+f_{LO}$   & tak & $-39{,}07$ \\
+1700 & $f_{LO}$          & \textbf{nie} & $-47{,}73$ \\
+1900 & $f_{RF}$          & tak & $-46{,}20$ \\
+1500 & $2f_{LO}-f_{RF}$  & tak & $-76{,}50$ \\
+2100 & $2f_{RF}-f_{LO}$  & tak & $-78{,}42$ \\
+2300 & $3f_{RF}-2f_{LO}$ & tak & $-80{,}19$ \\
+3800 & $2f_{RF}$         & tak & $-83{,}08$ \\
+5700 & $3f_{RF}$         & tak & $-56{,}92$ \\
 \bottomrule
 \end{tabular}
 \end{table}
