@@ -1,8 +1,5 @@
 % ============================================================
-% OSOBA 2 – Punkty 1.4, 1.5, 2.1, 2.2
-%
-% Tekst poniżej to SZKIC – można go przerabiać, skracać, pisać po swojemu.
-% Czerwone \UZUP{...} = coś do uzupełnienia / sprawdzenia.
+% OSOBA 2 - Punkty 1.4, 1.5, 2.1, 2.2
 % ============================================================
 
 % ------------------------------------------------------------
@@ -11,105 +8,141 @@
 
 Za mieszaczem włączyliśmy filtr dolnoprzepustowy o częstotliwości granicznej
 $f_{3dB} = 430\MHz$. Ustawienia generatorów były takie same jak w punkcie 1.2
-($f_{RF}=1900\MHz$, $P_{RF}=0\dBm$, $f_{LO}=1700\MHz$).
+($f_{RF}=1900\MHz$, $P_{RF}=0\dBm$, $f_{LO}=1700\MHz$, $P_{LO}=7\dBm$).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.7\textwidth]{1_4_widok_z_filtrem_430MHz_825.jpg}
 \caption{Widmo na wyjściu mieszacza z filtrem dolnoprzepustowym $430\MHz$
-(zakres $0{,}15$--$5{,}9\GHz$)}
+(zakres $0{,}15$-$5{,}9\GHz$)}
 \label{fig:o2_lpf}
 \end{figure}
 
-Po włączeniu filtru (rys.~\ref{fig:o2_lpf}) z całego widma została praktycznie tylko
+Po włączeniu filtru (rys.~\ref{fig:o2_lpf}) z całego widma została tylko
 składowa różnicowa $200\MHz$. Wszystkie składowe powyżej $430\MHz$ (suma $3600\MHz$,
-przenikające RF i LO, produkty nieliniowe) zostały wytłumione poniżej poziomu szumu.
+przenikające RF i LO, produkty nieliniowe $1500$, $2100$, $2300\MHz$ i harmoniczne)
+zostały wytłumione poniżej poziomu szumu (ok. $-60\dBm$ przy RBW $1\MHz$).
 
 Poziom składowej IF z filtrem wynosi $-7{,}89\dBm$, a bez filtru było $-7{,}07\dBm$
 (tab.~\ref{tab:o1_skladowe}). Filtr wprowadza więc ok. $0{,}8\dB$ strat w paśmie przepustowym
 i o tyle samo pogarsza się nachylenie przemiany całego układu:
 \[
-d_{conv,\,filtr} = P_{RF} - (-7{,}89\dBm) = 0\dBm - (-7{,}89\dBm) = 7{,}89\dB .
+d_{conv,\,filtr} = P_{RF} - P_{IF} = 0\dBm - (-7{,}89\dBm) = 7{,}89\dB
+\quad (\text{bez filtru } 7{,}07\dB).
 \]
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{1_4_150-500MHz_828.jpg}
-\caption{Widmo z filtrem w zakresie $150$--$500\MHz$}
-% Były jeszcze dwa podobne zrzuty: img/1_4_150-500MHz_826.jpg i _827.jpg
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_4_150-500MHz_826.jpg}\caption{}\label{fig:o2_826}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_4_150-500MHz_827.jpg}\caption{}\label{fig:o2_827}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_4_150-500MHz_828.jpg}\caption{}\label{fig:o2_828}\end{subfigure}
+\caption{Widmo z filtrem w zakresie $150$-$500\MHz$ (RBW $1\,\mathrm{kHz}$), trzy kolejne zrzuty}
 \label{fig:o2_lpf_zoom}
 \end{figure}
 
-W zakresie $150$--$500\MHz$ (rys.~\ref{fig:o2_lpf_zoom}) poza IF widać jeszcze słabe
-prążki ok. $300\MHz$ i $400\MHz$. Składowa $400\MHz = 2f_{RF}-2f_{LO}$ to produkt
-nieliniowy, który leży w paśmie przepustowym filtru, więc filtr go nie usuwa.
-Prążek $300\MHz$ nie pasuje do żadnej prostej kombinacji $f_{RF}$ i $f_{LO}$, więc
-najpewniej jest to zakłócenie z generatora \UZUP{sprawdzić, czy to wyjaśnienie pasuje; są jeszcze zrzuty 826 i 827 z tego zakresu -- dodać, jeśli coś na nich zmienialiście}. Oba prążki są ok. $60$--$70\dB$ słabsze od IF.
+Żeby zobaczyć, czy w paśmie przepustowym filtru zostało coś poza IF, zawęziliśmy zakres
+do $150$-$500\MHz$ i zmniejszyliśmy RBW do $1\,\mathrm{kHz}$ (niższy poziom szumu,
+ok. $-88\dBm$). Poza IF ($-7{,}66\dBm$ na rys.~\ref{fig:o2_828}) widać jeszcze dwa słabe prążki:
+\begin{itemize}
+  \item $400\MHz = 2f_{RF}-2f_{LO}$, czyli produkt nieliniowy mieszacza (druga harmoniczna
+        częstotliwości pośredniej), który leży w paśmie przepustowym filtru, więc filtr go
+        nie usuwa. Jego poziom zmieniał się między zrzutami od ok. $-78\dBm$
+        (rys.~\ref{fig:o2_826}) do ok. $-65\dBm$ (rys.~\ref{fig:o2_827} i \ref{fig:o2_828}).
+  \item ok. $300\MHz$: na rys.~\ref{fig:o2_826} ma $-75\dBm$, a na rys.~\ref{fig:o2_827}
+        w tym samym miejscu marker pokazuje już tylko szum ($-87{,}2\dBm$). Ta częstotliwość
+        nie pasuje do żadnej prostej kombinacji $m f_{RF} \pm n f_{LO}$, a prążek pojawia się
+        i znika, więc jest to najpewniej zakłócenie z zewnątrz (z innego urządzenia na stanowisku),
+        a nie produkt mieszacza.
+\end{itemize}
+Oba prążki są o ok. $60$-$70\dB$ słabsze od IF, więc w praktyce nie mają znaczenia.
 
 % ------------------------------------------------------------
 \subsection{Wpływ sygnału lustrzanego (p. 1.5)}
 
-Częstotliwość lustrzana dla naszych ustawień (wzór (17) z instrukcji):
+Dla naszych ustawień częstotliwość lustrzana wynosi:
 \[
 f_{L} = f_{LO} - f_{IF} = 1700\MHz - 200\MHz = 1500\MHz .
 \]
 Sygnał o tej częstotliwości po przemianie też trafia na $|1500-1700| = 200\MHz$,
 czyli dokładnie na częstotliwość pośrednią.
 
-Trzeci generator (HP 8648B) podłączyliśmy przez sumator tak, żeby jego sygnał dodawał się
+Trzeci generator (HP8348B) podłączyliśmy przez sumator tak, żeby jego sygnał dodawał się
 do sygnału z SMBV100A przed wejściem R mieszacza. Ustawiliśmy na nim
-$f = 1500\MHz$ i modulację FM o dewiacji $0{,}19\MHz$ \UZUP{dopisać poziom sygnału z HP, jeśli ktoś pamięta}.
+$f = 1500\MHz$ i modulację FM o dewiacji $0{,}19\MHz$. Na SMBV100A została
+modulacja 16QAM z punktu 1.3, którą w trakcie pomiarów włączaliśmy i wyłączaliśmy.
+Filtr $430\MHz$ był w tym punkcie odłączony.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.65\textwidth]{1_5_lustrzany_829.jpg}
-\caption{Widmo na wyjściu mieszacza z dołączonym sygnałem lustrzanym (zakres $0{,}15$--$5{,}9\GHz$)}
+\caption{Widmo na wyjściu mieszacza z dołączonym sygnałem lustrzanym (zakres $0{,}15$-$5{,}9\GHz$)}
 \label{fig:o2_lustro_widok}
 \end{figure}
 
+Na pełnym widmie (rys.~\ref{fig:o2_lustro_widok}) w porównaniu z punktem 1.2 pojawiły się
+dwa nowe prążki: $1500\MHz$ (przenikanie sygnału lustrzanego z wejścia R na wyjście X,
+ok. $-47\dBm$) oraz $3200\MHz = f_{LO}+f_L$ (składowa sumacyjna dla sygnału lustrzanego,
+ok. $-20\dBm$). Składowa sumacyjna sygnału lustrzanego jest dużo silniejsza niż suma
+$3600\MHz$ dla sygnału RF, czyli sygnał z HP był na wejściu mieszacza mocniejszy od sygnału
+użytecznego.
+Marker na $200\MHz$ pokazuje $-13{,}1\dBm$.
+
 \begin{figure}[H]
 \centering
-\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_5_lustrzany_831.jpg}\caption{}\label{fig:o2_831}\end{subfigure}
 \begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_5_lustrzany_830.jpg}\caption{}\label{fig:o2_830}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_5_lustrzany_831.jpg}\caption{}\label{fig:o2_831}\end{subfigure}
 \begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_5_lustrzany_832.jpg}\caption{}\label{fig:o2_832}\end{subfigure}
 
 \begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_5_lustrzany_833.jpg}\caption{}\label{fig:o2_833}\end{subfigure}
 \begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{1_5_lustrzany_834.jpg}\caption{}\label{fig:o2_834}\end{subfigure}
-\caption{Składowa $200\MHz$ dla różnych kombinacji włączonych generatorów (span $20\MHz$)}
+\caption{Otoczenie częstotliwości pośredniej $200\MHz$ dla różnych kombinacji sygnałów
+(span $20\MHz$, RBW $1\,\mathrm{kHz}$)}
 \label{fig:o2_lustro}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Poziom na częstotliwości pośredniej $200\MHz$ dla różnych kombinacji generatorów}
+\caption{Poziom na częstotliwości pośredniej $200\MHz$ (marker) dla różnych kombinacji sygnałów}
 \label{tab:o2_lustro}
 \begin{tabular}{clr}
 \toprule
-rysunek & włączone sygnały & poziom [dBm] \\
+rysunek & co widać na $200\MHz$ & poziom [dBm] \\
 \midrule
-\ref{fig:o2_831} & tylko RF (bez modulacji) & $-12{,}79$ \\
-\ref{fig:o2_830} & tylko sygnał lustrzany (FM) & $-25{,}62$ \\
-\ref{fig:o2_832} & RF + sygnał lustrzany (FM) & $-15{,}79$ \\
-\ref{fig:o2_833} & RF z modulacją 16QAM + sygnał lustrzany (FM) & $-25{,}86$ \\
-\ref{fig:o2_834} & RF z modulacją 16QAM + silniejszy sygnał lustrzany & $-13{,}08$ \\
+\ref{fig:o2_830} & sam sygnał lustrzany z FM & $-25{,}62$ \\
+\ref{fig:o2_831} & sam sygnał lustrzany bez modulacji (FM wyłączona) & $-12{,}79$ \\
+\ref{fig:o2_832} & sam sygnał lustrzany z FM, większy poziom z generatora HP & $-15{,}79$ \\
+\ref{fig:o2_833} & RF z modulacją 16QAM + sygnał lustrzany z FM & $-25{,}86$ \\
+\ref{fig:o2_834} & RF z modulacją 16QAM + sygnał lustrzany bez modulacji & $-13{,}08$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-\UZUP{sprawdzić tabelę: pewne są wiersze 1--2, wiersze 3--5 odczytane tylko z kształtu widma}
-% Podpowiedź do komentarza: na 830 widać wąski "podwójny" prążek – to FM z małą
-% dewiacją 0,19 MHz. Na 833 i 834 jest szeroki "garb" (ok. ±7 MHz) – sprawdzić,
-% czy nie była wtedy włączona modulacja 16QAM na SMBV100A.
-%
-% Ciekawostka: samo RF bez sumatora dawało IF = -7,07 dBm (p. 1.2), a przez sumator
-% -12,79 dBm. Różnica ~5,7 dB to straty sumatora (typowo ok. 6 dB) – można wspomnieć.
 
-Sam sygnał RF przez sumator daje na IF $-12{,}8\dBm$ (bez sumatora było $-7{,}1\dBm$,
-różnica to straty sumatora). Sam sygnał lustrzany też daje prążek dokładnie na $200\MHz$.
-Gdy oba są włączone, nakładają się w tym samym miejscu widma -- na rys.~\ref{fig:o2_833}
-wąski prążek sygnału lustrzanego leży na środku widma sygnału użytecznego.
+Opisy w tabeli przypisaliśmy na podstawie kształtu widma:
+\begin{itemize}
+  \item Sygnał lustrzany z FM (rys.~\ref{fig:o2_830}) daje wąski „garb” szerokości ok.
+        $1\MHz$. Przy dewiacji $0{,}19\MHz$ moc rozkłada się na kilka prążków bocznych,
+        więc przy RBW $1\,\mathrm{kHz}$ marker pokazuje mniej niż dla czystej nośnej.
+        Po wyłączeniu FM (rys.~\ref{fig:o2_831}) zostaje pojedynczy prążek o ok. $13\dB$
+        wyższym poziomie ($-12{,}8\dBm$).
+  \item Na rys.~\ref{fig:o2_832} kształt jest taki sam jak na rys.~\ref{fig:o2_830} (FM),
+        ale ok. $10\dB$ wyżej, więc między tymi zrzutami został zwiększony poziom generatora HP.
+  \item Na rys.~\ref{fig:o2_833} i \ref{fig:o2_834} pojawia się szeroki „garb” o szerokości
+        ok. $\pm 6\MHz$. Jest to przeniesione na $200\MHz$ widmo sygnału RF z modulacją 16QAM.
+        Na jego środku leży sygnał lustrzany: z FM ($-25{,}9\dBm$, prawie tyle samo co sam
+        na rys.~\ref{fig:o2_830}) lub bez modulacji ($-13{,}1\dBm$, prawie tyle samo co
+        na rys.~\ref{fig:o2_831}).
+\end{itemize}
 
-Po przemianie nie da się ich już rozdzielić żadnym filtrem. Sygnał lustrzany trzeba
-odfiltrować \emph{przed} mieszaczem (filtr pasmowoprzepustowy na wejściu odbiornika).
+Z tego punktu najważniejsze są rys.~\ref{fig:o2_833} i \ref{fig:o2_834}:
+sygnał lustrzany po przemianie ląduje dokładnie na środku widma sygnału użytecznego
+i jest od niego wyraźnie silniejszy (szczyt widma 16QAM jest na poziomie ok. $-38\dBm$,
+a prążek sygnału lustrzanego $-26\dBm$ z FM i $-13\dBm$ bez modulacji).
+Dla odbiornika jest to więc zakłócenie w samym kanale. Po przemianie nie da się go już
+oddzielić żadnym filtrem, bo oba sygnały zajmują to samo pasmo. Sygnał lustrzany trzeba
+odfiltrować \emph{przed} mieszaczem (filtr pasmowoprzepustowy na wejściu odbiornika,
+przepuszczający $1900\MHz$, a tłumiący $1500\MHz$). Odstęp między tymi częstotliwościami
+wynosi $2 f_{IF} = 400\MHz$, więc im większa częstotliwość pośrednia, tym łatwiej zrobić
+taki filtr.
 
 % ------------------------------------------------------------
 \section{Mieszacz kwadraturowy i składowe I/Q}
@@ -119,7 +152,8 @@ odfiltrować \emph{przed} mieszaczem (filtr pasmowoprzepustowy na wejściu odbio
 Układ zestawiliśmy zgodnie z rysunkiem~\ref{fig:o2_schemat}. Sygnał RF jest dzielony
 dzielnikiem na dwa mieszacze. Sygnał LO też jest dzielony na dwa, przy czym do jednego
 z mieszaczy trafia przez linię opóźniającą. Dzięki temu oba mieszacze dostają LO
-przesunięte w fazie o $90^\circ$ -- jeden daje składową I, a drugi Q.
+przesunięte w fazie o $90^\circ$, więc jeden daje składową I, a drugi Q.
+Wyjścia X obu mieszaczy podłączyliśmy do dwóch kanałów oscyloskopu.
 
 \begin{figure}[H]
 \centering
@@ -127,8 +161,6 @@ przesunięte w fazie o $90^\circ$ -- jeden daje składową I, a drugi Q.
 \caption{Schemat układu do obserwacji składowych I/Q (z karty zadań)}
 \label{fig:o2_schemat}
 \end{figure}
-% Można zamiast zdjęcia przerysować schemat albo wyciąć go z instrukcji – zdjęcie
-% jest trochę krzywe.
 
 \paragraph{Obliczenie częstotliwości LO.}
 Linia opóźniająca miała długość $l = 5{,}3\,\mathrm{cm}$. Żeby przesunięcie fazy
@@ -136,16 +168,17 @@ wynosiło $90^\circ$, długość linii musi być równa ćwierć długości fali
 \[
 l = \frac{\lambda}{4} \quad\Rightarrow\quad \lambda = 4 \cdot 5{,}3\,\mathrm{cm} = 21{,}2\,\mathrm{cm} = 0{,}212\,\mathrm{m}.
 \]
-W kablu fala rozchodzi się wolniej niż w próżni -- przyjęliśmy współczynnik skrócenia
+W kablu fala rozchodzi się wolniej niż w próżni, dlatego przyjęliśmy współczynnik skrócenia
 $\frac{2}{3}$, czyli $v = \frac{2}{3}c$. Stąd:
 \[
 f_{LO} = \frac{v}{\lambda} = \frac{\frac{2}{3}\cdot 299\,792\,458\,\mathrm{m/s}}{0{,}212\,\mathrm{m}}
 \approx 942{,}7\MHz .
 \]
-Taką samą częstotliwość ustawiliśmy na obu generatorach (RF i LO): $942\MHz$ \UZUP{sprawdzić: 942 czy 943 MHz}, więc na wyjściu mieszaczy od razu
-dostajemy sygnał w paśmie podstawowym.
-% Można dopisać: warunek 90° spełniają też częstotliwości 3x, 5x większe
-% (3/4 λ, 5/4 λ ...), ale wtedy np. przesunięcie wynosi 270°.
+Taką samą częstotliwość, $942\MHz$, ustawiliśmy na obu generatorach (RF i LO), więc na
+wyjściu mieszaczy od razu dostajemy sygnał w paśmie podstawowym. Zaokrąglenie o $0{,}7\MHz$
+zmienia przesunięcie fazy w linii tylko o ok. $0{,}07^\circ$, więc nie ma znaczenia.
+Warunek $90^\circ$ spełniają też częstotliwości $3$, $5$, \ldots\ razy większe
+(linia równa $\frac{3}{4}\lambda$, $\frac{5}{4}\lambda$, \ldots), ale wybraliśmy najniższą.
 
 Na generatorze SMBV100A ustawiliśmy modulację QPSK z szybkością $2\,\mathrm{Msym/s}$.
 
@@ -153,32 +186,49 @@ Na generatorze SMBV100A ustawiliśmy modulację QPSK z szybkością $2\,\mathrm{
 \centering
 \begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_1_osc_1_symbole.png}\caption{pojedynczy przebieg, $200\,\mathrm{ns/dz}$}\end{subfigure}
 \begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_1_osc_2_IQ_poprawne.png}\caption{wiele przebiegów nałożonych, $50\,\mathrm{ns/dz}$}\end{subfigure}
-\caption{Składowe I (kanał 1, żółty) i Q (kanał 2, niebieski) na oscyloskopie}
+\caption{Składowe I (kanał 1, żółty) i Q (kanał 2, niebieski) na oscyloskopie, $500\,\mathrm{mV/dz}$}
 \label{fig:o2_osc}
 \end{figure}
 
-Na rys.~\ref{fig:o2_osc}a jeden symbol trwa ok. $2{,}5$ działki, czyli
-$2{,}5 \cdot 200\,\mathrm{ns} = 500\,\mathrm{ns}$. To się zgadza z ustawioną szybkością:
+Na rys.~\ref{fig:o2_osc}a ujemny impuls w kanale Q trwa ok. $2{,}5$ działki, czyli
+$2{,}5 \cdot 200\,\mathrm{ns} = 500\,\mathrm{ns}$, a dodatni impuls w kanale I ok. $5$ działek
+($1000\,\mathrm{ns}$, czyli dwa symbole o tej samej wartości z rzędu).
+To się zgadza z ustawioną szybkością:
 $T_s = \frac{1}{2\,\mathrm{Msym/s}} = 500\,\mathrm{ns}$.
-Oba kanały przyjmują tylko dwa poziomy (dodatni i ujemny) i mają podobną amplitudę,
-czyli tak jak powinno być dla QPSK -- każda ze składowych I i Q niesie jeden bit.
+Oba kanały przyjmują tylko dwa poziomy (dodatni i ujemny) i mają podobną amplitudę
+(ok. $1{,}4\,\mathrm{V}$ międzyszczytowo), czyli tak jak powinno być dla QPSK, gdzie każda ze
+składowych I i Q niesie jeden bit. Zmiany poziomów w obu kanałach są od siebie niezależne,
+co potwierdza, że składowe zostały poprawnie rozdzielone. Na rys.~\ref{fig:o2_osc}b
+(wiele nałożonych przebiegów) widać, że przejścia między symbolami są łagodne, a dwa
+poziomy w każdym kanale są wyraźnie od siebie oddzielone.
 
-\paragraph{Zadanie dodatkowe -- zniekształcenia I/Q.}
+\paragraph{Zadanie dodatkowe: zniekształcenia I/Q.}
 \begin{figure}[H]
 \centering
-\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_1_osc_3_IQ_znieksztalcone.png}\caption{przebiegi czasowe}\end{subfigure}
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_1_osc_3_IQ_znieksztalcone.png}\caption{przebiegi czasowe, $100\,\mathrm{mV/dz}$}\end{subfigure}
 \begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_1_osc_4_XY_konstelacja.png}\caption{tryb X-Y (konstelacja)}\end{subfigure}
-\caption{Składowe I/Q po wprowadzeniu zniekształcenia \UZUP{jakiego?}}
+\caption{Składowe I/Q po wprowadzeniu zniekształcenia}
 \label{fig:o2_znieksz}
 \end{figure}
 
-Po wprowadzeniu zniekształcenia \UZUP{opisać, co zmieniliśmy w układzie} w kanale I (żółty)
-zamiast dwóch poziomów widać cztery -- do składowej I „przecieka” część składowej Q.
-Dzieje się tak, gdy przesunięcie fazy między sygnałami LO nie wynosi dokładnie $90^\circ$.
-Kanał Q dalej ma dwa poziomy. W trybie X-Y (rys.~\ref{fig:o2_znieksz}b) konstelacja
-nie jest kwadratem, tylko jest przekrzywiona.
-% Zrzut X-Y jest zrobiony minutę po zrzucie 3 (10:55 vs 10:54), więc najpewniej
-% pokazuje przypadek ze zniekształceniem. Konstelacji dla poprawnego przypadku nie mamy.
+Po wprowadzeniu zniekształcenia (rys.~\ref{fig:o2_znieksz}a) w kanale I (żółty)
+zamiast dwóch poziomów widać cztery, ułożone w dwie bliskie pary. Kanał Q dalej ma dwa poziomy.
+Do składowej I „przecieka” więc część składowej Q, czyli przesunięcie fazy między sygnałami LO
+nie wynosi już dokładnie $90^\circ$. Jeśli błąd fazy oznaczymy $\varepsilon$, to w kanale I
+pojawiają się poziomy $\pm(\cos\varepsilon + \sin\varepsilon)$ i $\pm(\cos\varepsilon - \sin\varepsilon)$.
+Ze zrzutu odległość poziomów zewnętrznych od środka to ok. $1{,}32$ działki, a wewnętrznych
+ok. $0{,}98$ działki, więc:
+\[
+\tan\varepsilon = \frac{1{,}32-0{,}98}{1{,}32+0{,}98} \approx 0{,}15
+\quad\Rightarrow\quad \varepsilon \approx 8^\circ .
+\]
+Amplituda obu składowych jest też ok. 5 razy mniejsza niż w przypadku poprawnym
+(ok. $0{,}25\,\mathrm{V}$ międzyszczytowo, stąd zmiana skali na $100\,\mathrm{mV/dz}$).
+
+W trybie X-Y (rys.~\ref{fig:o2_znieksz}b) zamiast czterech punktów w rogach kwadratu
+widać lekko przekrzywiony czworokąt z podwójnymi przekątnymi, czyli punkty konstelacji są
+przesunięte i nie leżą już symetrycznie. Przy większym błędzie fazy punkty zbliżałyby
+się do siebie i odbiornik zacząłby mylić symbole.
 
 % ------------------------------------------------------------
 \subsection{Obserwacja składowych I/Q na analizatorze widma (p. 2.2)}
@@ -191,16 +241,19 @@ $f_{3dB} = 5\MHz$ wpiętym między sumator a analizator.
 \centering
 \begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_2_widmo_bez_filtra_835.jpg}\caption{bez filtru}\end{subfigure}
 \begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{2_2_widmo_z_filtrem_5MHz_836.jpg}\caption{z filtrem $5\MHz$}\end{subfigure}
-\caption{Widmo sygnału w paśmie podstawowym ($0{,}1$--$20\MHz$)}
+\caption{Widmo sygnału w paśmie podstawowym ($0{,}1$-$20\MHz$, RBW $300\,\mathrm{Hz}$)}
 \label{fig:o2_widmo_bb}
 \end{figure}
 
 Bez filtru (rys.~\ref{fig:o2_widmo_bb}a) widmo ma kształt kolejnych „listków”
-z zerami co $2\MHz$ (marker przy $2{,}00\MHz$: $-72{,}4\dBm$). Zera wypadają
-w wielokrotnościach szybkości symbolowej ($2\,\mathrm{Msym/s}$), co potwierdza
-poprawne ustawienie generatora. Listki boczne są widoczne aż do ok. $14\MHz$.
+z zerami co $2\MHz$ (marker przy $2{,}00\MHz$: $-72{,}4\dBm$). Jest to widmo typu
+$\left|\frac{\sin x}{x}\right|$, jakie daje ciąg prostokątnych symboli o czasie trwania
+$T_s = 500\,\mathrm{ns}$. Zera wypadają w wielokrotnościach $\frac{1}{T_s} = 2\MHz$,
+co potwierdza poprawne ustawienie generatora. Listki boczne są widoczne aż do ok. $14\MHz$
+i każdy kolejny jest niższy.
 
-Z filtrem $5\MHz$ (rys.~\ref{fig:o2_widmo_bb}b) pierwsze dwa listki zostają prawie
-bez zmian, a powyżej ok. $6\MHz$ widmo spada do poziomu szumu. Filtr ogranicza więc
-pasmo zajmowane przez sygnał. W przebiegach czasowych objawiłoby się to łagodniejszymi
-przejściami między symbolami.
+Z filtrem $5\MHz$ (rys.~\ref{fig:o2_widmo_bb}b) listek główny i dwa pierwsze listki boczne
+(do ok. $6\MHz$) zostają prawie bez zmian (marker przy $2\MHz$: $-72{,}8\dBm$), a powyżej
+ok. $6{,}5\MHz$ widmo spada do poziomu szumu. Filtr ogranicza więc pasmo zajmowane przez
+sygnał, co w praktyce pozwala ustawić kanały bliżej siebie. W przebiegach czasowych
+objawiłoby się to łagodniejszymi (wolniejszymi) przejściami między symbolami.
