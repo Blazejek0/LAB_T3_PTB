@@ -91,10 +91,9 @@ $f$ [MHz] & skąd się bierze & rodzaj składowej & poziom [dBm] \\
 {\footnotesize $^{*}$ poziom odczytany z siatki ekranu (marker nie pokazał wartości)}
 \end{table}
 
-% UWAGA: 5700 MHz (-30,9 dBm) jest dużo silniejsze niż 3800 MHz (-66,9 dBm).
-% Możliwe, że to harmoniczna samego generatora SMBV100A, a nie mieszacza.
-% Warto to krótko skomentować.
-\UZUP{krótki komentarz, dlaczego 3. harmoniczna RF (5700 MHz) jest tak silna -- np. pochodzi z generatora}
+Najsilniejsze niepożądane składowe to przenikające RF i LO oraz 3. harmoniczna RF
+($5700\MHz$). Druga harmoniczna ($3800\MHz$) jest dużo słabsza od trzeciej, bo mieszacz
+zrównoważony tłumi składowe parzystych rzędów, a nieparzystych już nie.
 
 \paragraph{Izolacja.}
 Izolację liczymy jako różnicę poziomu sygnału podanego na wejście i poziomu tego
@@ -105,7 +104,9 @@ d_{L\to X} &= P_{LO} - P_X(f_{LO}) = 7\dBm - (-47{,}82\dBm) = 54{,}8\dB,\\
 d_{R\to X} &= P_{RF} - P_X(f_{RF}) = 0\dBm - (-26\dBm) \approx 26\dB.
 \end{align*}
 
-Izolacja L$\to$X jest dużo większa niż R$\to$X. \UZUP{1--2 zdania komentarza}
+Izolacja L$\to$X jest o ok. $29\dB$ większa niż R$\to$X. To korzystne, bo sygnał LO
+jest najsilniejszym sygnałem podawanym na mieszacz, więc to jego przenikanie najbardziej
+zaśmiecałoby wyjście.
 
 \paragraph{Nachylenie przemiany.}
 Nachylenie (straty) przemiany to różnica poziomu sygnału RF na wejściu i poziomu
@@ -163,14 +164,11 @@ $f$ [MHz] & skąd się bierze & czy widać modulację? & poziom szczytu [dBm] \\
 Modulacja pojawia się na wszystkich składowych, w których „bierze udział” sygnał RF.
 Jedynie prążek LO ($1700\MHz$) jest dalej wąski, bo sygnał z generatora LO nie był
 modulowany i przenika na wyjście bezpośrednio.
-% Teoretycznie składowe wyższych rzędów (2fRF-fLO, 3fRF) powinny mieć szersze widmo
-% niż IF, bo nieliniowość "mnoży" modulację. Na zrzutach słabe składowe giną
-% częściowo w szumie, więc trudno to jednoznacznie stwierdzić – sprawdzić i opisać.
-\UZUP{czy widmo składowych wyższych rzędów jest szersze niż IF?}
+Składowe wyższych rzędów są dużo słabsze, więc z ich widma nad szum wystaje tylko
+środkowa część.
 
 Poziomy szczytów są dużo niższe niż w punkcie 1.2 (np. IF: $-28{,}2\dBm$ zamiast
 $-7{,}1\dBm$). Nie oznacza to, że mieszacz gorzej działa -- przy modulacji moc
 sygnału rozkłada się na całe pasmo, a analizator z wąskim filtrem RBW pokazuje
 tylko jego mały kawałek.
 
-\UZUP{ewentualnie 1--2 zdania własnego komentarza}

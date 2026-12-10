@@ -1,22 +1,25 @@
 % ============================================================
-% WNIOSKI KOŃCOWE – pisze Osoba 3, gdy dostanie części od reszty.
-% Krótko, 1 akapit na każdą część + 1 ogólny.
+% WNIOSKI KOŃCOWE (Osoba 3)
 % ============================================================
 \section{Wnioski końcowe}
 
-\UZUP{Osoba 3 – wnioski piszemy na końcu, po złożeniu wszystkich części.}
+Na wyjściu mieszacza oprócz składowej różnicowej ($200\MHz$) i sumacyjnej pojawia się
+wiele składowych niepożądanych: przenikające sygnały RF i LO oraz produkty nieliniowe.
+Nachylenie przemiany wyniosło ok. $7\dB$, a izolacja L$\to$X ($54{,}8\dB$) była dużo
+większa niż R$\to$X ($26\dB$). Izolacja R$\to$X zmierzona analizatorem sieci przy
+$1{,}9\GHz$ wyszła podobnie. Filtr dolnoprzepustowy za mieszaczem usuwa prawie
+wszystkie niepożądane składowe, kosztem ok. $0{,}8\dB$ strat.
 
-Pomysły, o czym napisać:
-\begin{itemize}
-  \item mieszacz poza składowymi pożądanymi (różnicową i sumacyjną) daje dużo
-        składowych niepożądanych -- przenikanie RF i LO oraz produkty nieliniowe,
-        dlatego za mieszaczem zawsze potrzebny jest filtr,
-  \item nachylenie przemiany wyszło ok. 7\,dB, czyli typowo dla mieszacza pasywnego,
-  \item sygnału lustrzanego nie da się usunąć filtrem za mieszaczem, bo trafia na
-        tę samą częstotliwość pośrednią -- trzeba go odfiltrować przed mieszaczem,
-  \item mieszacz kwadraturowy można zbudować z dwóch zwykłych mieszaczy i linii
-        opóźniającej, ale działa poprawnie tylko dla jednej częstotliwości LO,
-  \item filtr dolnoprzepustowy ma strome zbocze i dobre dopasowanie w paśmie,
-        opóźnienie grupowe rośnie przy krawędzi pasma,
-  \item filtr dupleksowy dobrze rozdziela pasmo nadawcze i odbiorcze (izolacja ponad 54\,dB).
-\end{itemize}
+Sygnał lustrzany trafia dokładnie na częstotliwość pośrednią i nakłada się na sygnał
+użyteczny, więc trzeba go usunąć filtrem przed mieszaczem.
+
+Z dwóch mieszaczy i linii opóźniającej $5{,}3\,\mathrm{cm}$ udało się zbudować mieszacz
+kwadraturowy dla $f_{LO} \approx 942\MHz$. Na oscyloskopie otrzymaliśmy poprawne
+składowe I i Q sygnału QPSK, a w widmie zera co $2\MHz$, zgodnie z szybkością
+$2\,\mathrm{Msym/s}$. Błąd przesunięcia fazy LO powoduje przenikanie składowej Q do I.
+
+Badany filtr dolnoprzepustowy ma pasmo $46{,}2\MHz$, bardzo strome zbocze
+($W_{60/3} \approx 1{,}28$) i dobre dopasowanie w paśmie ($|S_{11}| < -16\dB$).
+Jego grupowy czas przejścia rośnie od ok. $50$ do $70\,\mathrm{ns}$ przy krawędzi pasma.
+Filtr dupleksowy rozdziela pasmo nadawcze i odbiorcze ze stratami ok. $1{,}5$--$1{,}7\dB$
+i izolacją między nadajnikiem a odbiornikiem co najmniej $54\dB$.
