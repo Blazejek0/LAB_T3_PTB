@@ -8,7 +8,7 @@
 
 Za mieszaczem włączyliśmy filtr dolnoprzepustowy o częstotliwości granicznej
 $f_{3dB} = 430\MHz$. Ustawienia generatorów były takie same jak w punkcie 1.2
-($f_{RF}=1900\MHz$, $P_{RF}=0\dBm$, $f_{LO}=1700\MHz$, $P_{LO}=7\dBm$).
+($f_{RF}=1900\MHz$, $P_{RF}=7\dBm$, $f_{LO}=1700\MHz$, $P_{LO}=7\dBm$).
 
 \begin{figure}[H]
 \centering
@@ -27,8 +27,8 @@ Poziom składowej IF z filtrem wynosi $-7{,}89\dBm$, a bez filtru było $-7{,}07
 (tab.~\ref{tab:o1_skladowe}). Filtr wprowadza więc ok. $0{,}8\dB$ strat w paśmie przepustowym
 i o tyle samo pogarsza się nachylenie przemiany całego układu:
 \[
-d_{conv,\,filtr} = P_{RF} - P_{IF} = 0\dBm - (-7{,}89\dBm) = 7{,}89\dB
-\quad (\text{bez filtru } 7{,}07\dB).
+d_{conv,\,filtr} = P_{RF} - P_{IF} = 7\dBm - (-7{,}89\dBm) = 14{,}89\dB
+\quad (\text{bez filtru } 14{,}07\dB).
 \]
 
 \begin{figure}[H]
@@ -79,12 +79,11 @@ Filtr $430\MHz$ był w tym punkcie odłączony.
 \label{fig:o2_lustro_widok}
 \end{figure}
 
-Na pełnym widmie (rys.~\ref{fig:o2_lustro_widok}) w porównaniu z punktem 1.2 pojawiły się
-dwa nowe prążki: $1500\MHz$ (przenikanie sygnału lustrzanego z wejścia R na wyjście X,
-ok. $-47\dBm$) oraz $3200\MHz = f_{LO}+f_L$ (składowa sumacyjna dla sygnału lustrzanego,
-ok. $-20\dBm$). Składowa sumacyjna sygnału lustrzanego jest dużo silniejsza niż suma
-$3600\MHz$ dla sygnału RF, czyli sygnał z HP był na wejściu mieszacza mocniejszy od sygnału
-użytecznego.
+Prążki przy $1500\MHz$ i $3200\MHz$ są widoczne już na pełnym widmie z punktu 1.2
+(rys.~\ref{fig:o1_widok}). Po dołączeniu sygnału lustrzanego (rys.~\ref{fig:o2_lustro_widok})
+na istniejące składowe mogą nakładać się odpowiednio sygnał lustrzany przenikający z wejścia R
+na wyjście X oraz jego składowa sumacyjna $f_{LO}+f_L = 3200\MHz$. Porównanie tych zrzutów
+ma charakter jakościowy ze względu na różne wartości RBW.
 Marker na $200\MHz$ pokazuje $-13{,}1\dBm$.
 
 \begin{figure}[H]
@@ -110,7 +109,7 @@ rysunek & co widać na $200\MHz$ & poziom [dBm] \\
 \midrule
 \ref{fig:o2_830} & sam sygnał lustrzany z FM & $-25{,}62$ \\
 \ref{fig:o2_831} & sam sygnał lustrzany bez modulacji (FM wyłączona) & $-12{,}79$ \\
-\ref{fig:o2_832} & sam sygnał lustrzany z FM, większy poziom z generatora HP & $-15{,}79$ \\
+\ref{fig:o2_832} & sam sygnał lustrzany z FM, wyższy poziom na wyjściu & $-15{,}79$ \\
 \ref{fig:o2_833} & RF z modulacją 16QAM + sygnał lustrzany z FM & $-25{,}86$ \\
 \ref{fig:o2_834} & RF z modulacją 16QAM + sygnał lustrzany bez modulacji & $-13{,}08$ \\
 \bottomrule
@@ -124,8 +123,8 @@ Opisy w tabeli przypisaliśmy na podstawie kształtu widma:
         więc przy RBW $1\,\mathrm{kHz}$ marker pokazuje mniej niż dla czystej nośnej.
         Po wyłączeniu FM (rys.~\ref{fig:o2_831}) zostaje pojedynczy prążek o ok. $13\dB$
         wyższym poziomie ($-12{,}8\dBm$).
-  \item Na rys.~\ref{fig:o2_832} kształt jest taki sam jak na rys.~\ref{fig:o2_830} (FM),
-        ale ok. $10\dB$ wyżej, więc między tymi zrzutami został zwiększony poziom generatora HP.
+  \item Na rys.~\ref{fig:o2_832} widmo ma podobny kształt jak na rys.~\ref{fig:o2_830} (FM),
+        a poziom wskazany przez marker jest o ok. $10\dB$ wyższy.
   \item Na rys.~\ref{fig:o2_833} i \ref{fig:o2_834} pojawia się szeroki „garb” o szerokości
         ok. $\pm 6\MHz$. Jest to przeniesione na $200\MHz$ widmo sygnału RF z modulacją 16QAM.
         Na jego środku leży sygnał lustrzany: z FM ($-25{,}9\dBm$, prawie tyle samo co sam
@@ -134,11 +133,13 @@ Opisy w tabeli przypisaliśmy na podstawie kształtu widma:
 \end{itemize}
 
 Z tego punktu najważniejsze są rys.~\ref{fig:o2_833} i \ref{fig:o2_834}:
-sygnał lustrzany po przemianie ląduje dokładnie na środku widma sygnału użytecznego
-i jest od niego wyraźnie silniejszy (szczyt widma 16QAM jest na poziomie ok. $-38\dBm$,
-a prążek sygnału lustrzanego $-26\dBm$ z FM i $-13\dBm$ bez modulacji).
-Dla odbiornika jest to więc zakłócenie w samym kanale. Po przemianie nie da się go już
-oddzielić żadnym filtrem, bo oba sygnały zajmują to samo pasmo. Sygnał lustrzany trzeba
+sygnał lustrzany po przemianie nakłada się na środek widma sygnału użytecznego.
+Szczyt widma 16QAM jest na poziomie ok. $-38\dBm$, a szczyt składowej lustrzanej na poziomie
+ok. $-26\dBm$ z FM i $-13\dBm$ bez modulacji. Poziom szczytowy dotyczy mocy w paśmie filtru
+RBW wokół częstotliwości markera. Porównanie całkowitej mocy sygnałów wymaga uwzględnienia
+mocy w całym paśmie każdego sygnału.
+Dla odbiornika jest to więc zakłócenie w samym kanale. Usunięcie składowej lustrzanej filtrem
+po przemianie stłumiłoby również część widma sygnału użytecznego. Sygnał lustrzany trzeba
 odfiltrować \emph{przed} mieszaczem (filtr pasmowoprzepustowy na wejściu odbiornika,
 przepuszczający $1900\MHz$, a tłumiący $1500\MHz$). Odstęp między tymi częstotliwościami
 wynosi $2 f_{IF} = 400\MHz$, więc im większa częstotliwość pośrednia, tym łatwiej zrobić
@@ -162,7 +163,6 @@ Wyjścia X obu mieszaczy podłączyliśmy do dwóch kanałów oscyloskopu.
 \label{fig:o2_schemat}
 \end{figure}
 
-\paragraph{Obliczenie częstotliwości LO.}
 Linia opóźniająca miała długość $l = 5{,}3\,\mathrm{cm}$. Żeby przesunięcie fazy
 wynosiło $90^\circ$, długość linii musi być równa ćwierć długości fali w kablu:
 \[
@@ -246,8 +246,8 @@ $f_{3dB} = 5\MHz$ wpiętym między sumator a analizator.
 \end{figure}
 
 Bez filtru (rys.~\ref{fig:o2_widmo_bb}a) widmo ma kształt kolejnych „listków”
-z zerami co $2\MHz$ (marker przy $2{,}00\MHz$: $-72{,}4\dBm$). Jest to widmo typu
-$\left|\frac{\sin x}{x}\right|$, jakie daje ciąg prostokątnych symboli o czasie trwania
+z zerami co $2\MHz$ (marker przy $2{,}00\MHz$: $-72{,}4\dBm$). Jest to widmo mocy typu
+$\mathrm{sinc}^2(x) = \left(\frac{\sin x}{x}\right)^2$, jakie daje ciąg prostokątnych symboli o czasie trwania
 $T_s = 500\,\mathrm{ns}$. Zera wypadają w wielokrotnościach $\frac{1}{T_s} = 2\MHz$,
 co potwierdza poprawne ustawienie generatora. Listki boczne są widoczne aż do ok. $14\MHz$
 i każdy kolejny jest niższy.

@@ -18,7 +18,7 @@ niewielki wpływ kabli i złączy pomiarowych.
 % ------------------------------------------------------------
 \subsection{Pomiary mieszacza (p. 3.1)}
 
-\paragraph{A. Dopasowanie wejścia R.}
+\paragraph{A.}
 Mierzyliśmy współczynnik odbicia $S_{11}$ od strony wejścia R. Na wejście L był podany
 sygnał $7\dBm$ o częstotliwości $1700\MHz$ (tak jak przy normalnej pracy mieszacza).
 
@@ -51,12 +51,12 @@ $f$ [GHz] & $|S_{11}|$ [dB] \\
 \end{table}
 
 Dla małych częstotliwości dopasowanie jest słabe (przy $10\MHz$ ok. $-2\dB$,
-czyli prawie cała moc się odbija). Od ok. $100\MHz$ do $1\GHz$ $|S_{11}|$
+co odpowiada odbiciu ok. 63\% mocy). Od ok. $100\MHz$ do $1\GHz$ $|S_{11}|$
 wynosi mniej więcej od $-8$ do $-10\dB$. Najlepsze dopasowanie jest w okolicy
-$1{,}35\GHz$ ($-17{,}6\dB$). Dla naszej częstotliwości RF $1{,}9\GHz$
-$|S_{11}| \approx -11\dB$, czyli odbija się ok. 8\% mocy -- jest to akceptowalne.
+$1{,}35\GHz$ ($-17{,}6\dB$). Dla częstotliwości RF $1{,}9\GHz$ z krzywej na
+rys.~\ref{fig:o3_s11_mieszacz} można odczytać ok. $-9\dB$, co oznacza odbicie ok. 13\% mocy.
 
-\paragraph{B. Izolacja R$\to$X.}
+\paragraph{B.}
 Mierzyliśmy transmisję $S_{21}$ z wejścia R na wyjście X w zakresie
 $10\MHz$--$2\GHz$, przy sygnale na wejściu L: $7\dBm$, $1700\MHz$.
 Izolacja to po prostu $-|S_{21}|$.
@@ -101,7 +101,7 @@ swoje pofalowania.
 % ------------------------------------------------------------
 \subsection{Pomiary filtru HMC/LMC (p. 3.2)}
 
-\paragraph{A. Moduł i faza transmitancji.}
+\paragraph{A.}
 Moduł $|S_{21}|$ zmierzyliśmy w zakresie od $0{,}1\MHz$ do $650\MHz$
 (rys.~\ref{fig:o3_lpf}). Jest to filtr dolnoprzepustowy.
 
@@ -163,7 +163,7 @@ bardzo poszarpany, bo sygnał na wyjściu filtru jest wtedy na poziomie szumu
 (ok. $-85\dB$) i analizator nie jest w stanie poprawnie zmierzyć fazy -- wynik jest
 praktycznie przypadkowy.
 
-\paragraph{B. Faza w paśmie przepustowym i grupowy czas przejścia.}
+\paragraph{B.}
 
 \begin{figure}[H]
 \centering
@@ -205,7 +205,7 @@ opóźnia wszystkie częstotliwości mniej więcej tak samo, a przy krawędzi ba
 Jest to typowe dla filtrów o stromym zboczu. Dla sygnałów zajmujących całe pasmo
 oznacza to pewne zniekształcenia, bo różne składowe docierają z różnym opóźnieniem.
 
-\paragraph{C. Dopasowanie filtru.}
+\paragraph{C.}
 
 \begin{figure}[H]
 \centering

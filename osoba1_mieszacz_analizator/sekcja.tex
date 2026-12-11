@@ -19,7 +19,7 @@ Ustawienia z karty zadań:
 \begin{itemize}
   \item częstotliwość sygnału RF: $f_{RF} = 1900\MHz$,
   \item częstotliwość sygnału LO: $f_{LO} = 1700\MHz$, poziom $P_{LO} = 7\dBm$,
-  \item poziom sygnału RF: $P_{RF} = 0\dBm$,
+  \item poziom sygnału RF: $P_{RF} = 7\dBm$,
   \item na ekranie miały być widoczne co najmniej 3 harmoniczne sygnału RF
         ($1900$, $3800$ i $5700\MHz$).
 \end{itemize}
@@ -95,24 +95,22 @@ Najsilniejsze niepożądane składowe to przenikające RF i LO oraz 3. harmonicz
 ($5700\MHz$). Druga harmoniczna ($3800\MHz$) jest dużo słabsza od trzeciej, bo mieszacz
 zrównoważony tłumi składowe parzystych rzędów, a nieparzystych już nie.
 
-\paragraph{Izolacja.}
 Izolację liczymy jako różnicę poziomu sygnału podanego na wejście i poziomu tego
 samego sygnału, który przeniknął na wyjście X (wzory (19) i (20) z instrukcji,
 w dB to po prostu odejmowanie):
 \begin{align*}
 d_{L\to X} &= P_{LO} - P_X(f_{LO}) = 7\dBm - (-47{,}82\dBm) = 54{,}8\dB,\\
-d_{R\to X} &= P_{RF} - P_X(f_{RF}) = 0\dBm - (-26\dBm) \approx 26\dB.
+d_{R\to X} &= P_{RF} - P_X(f_{RF}) = 7\dBm - (-26\dBm) \approx 33\dB.
 \end{align*}
 
-Izolacja L$\to$X jest o ok. $29\dB$ większa niż R$\to$X. To korzystne, bo sygnał LO
-jest najsilniejszym sygnałem podawanym na mieszacz, więc to jego przenikanie najbardziej
-zaśmiecałoby wyjście.
+Izolacja L$\to$X jest o ok. $22\dB$ większa niż R$\to$X. To korzystne, bo sygnał LO
+jest podawany na mieszacz cały czas z dużym poziomem ($7\dBm$), więc jego przenikanie
+mocno zaśmiecałoby wyjście.
 
-\paragraph{Nachylenie przemiany.}
 Nachylenie (straty) przemiany to różnica poziomu sygnału RF na wejściu i poziomu
 składowej IF na wyjściu (wzór (22) z instrukcji):
 \[
-d_{conv} = P_{RF} - P_{IF} = 0\dBm - (-7{,}07\dBm) = 7{,}07\dB.
+d_{conv} = P_{RF} - P_{IF} = 7\dBm - (-7{,}07\dBm) = 14{,}07\dB.
 \]
 
 \subsection{Obserwacja sygnałów w obecności modulacji 16QAM (p. 1.3)}
@@ -160,6 +158,11 @@ $f$ [MHz] & skąd się bierze & czy widać modulację? & poziom szczytu [dBm] \\
 % Uwaga: zrzuty 814, 816, 817 mają RBW = 100 Hz, a 815 RBW = 300 Hz (reszta 1 kHz),
 % więc poziomy szczytów nie są do końca porównywalne między sobą.
 % Zapasowe zrzuty (dublet): 810, 821, 822, 823, 824 – są w img/ z dopiskiem _dubel.
+
+RBW wynosiło $100\,\mathrm{Hz}$ dla rys.~\ref{fig:o1_qam}f, \ref{fig:o1_qam}g i \ref{fig:o1_qam}h,
+$300\,\mathrm{Hz}$ dla rys.~\ref{fig:o1_qam}e oraz $1\,\mathrm{kHz}$ dla pozostałych. Węższy filtr RBW
+obejmuje mniejszą część mocy widma modulowanego, dlatego poziomy szczytowe zmierzone przy
+różnych RBW nie są w pełni porównywalne.
 
 Modulacja pojawia się na wszystkich składowych, w których „bierze udział” sygnał RF.
 Jedynie prążek LO ($1700\MHz$) jest dalej wąski, bo sygnał z generatora LO nie był
